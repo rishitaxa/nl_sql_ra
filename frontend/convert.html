@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Query Converter</h1>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </header>
+
+        <main>
+            <section class="converter-section">
+                <div class="input-section">
+                    <h2>Enter Your Question</h2>
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="Type your natural language query here... (e.g., 'Show me all students studying Computer Science')"
+                        rows="4"
+                    ></textarea>
+                    <button id="convertBtn" class="convert-btn">Convert</button>
+                    <div id="loading" class="loading hidden">Processing your query...</div>
+                    <div id="error" class="error hidden"></div>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-box">
+                        <h2>Generated SQL Query</h2>
+                        <div id="sqlOutput" class="output-content">
+                            <p class="placeholder">Your SQL query will appear here...</p>
+                        </div>
+                        <button id="copySqlBtn" class="copy-btn hidden">Copy SQL</button>
+                    </div>
+
+                    <div class="output-box">
+                        <h2>Relational Algebra Expression</h2>
+                        <div id="algebraOutput" class="output-content">
+                            <p class="placeholder">Your relational algebra expression will appear here...</p>
+                        </div>
+                        <button id="copyAlgebraBtn" class="copy-btn hidden">Copy Algebra</button>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Relational Algebra Symbols Used:</h3>
+                    <ul class="symbols-list">
+                        <li><strong>π</strong> (Pi) - Projection (SELECT columns)</li>
+                        <li><strong>σ</strong> (Sigma) - Selection (WHERE condition)</li>
+                        <li><strong>⨝</strong> (Bowtie) - Join</li>
+                        <li><strong>×</strong> (Times) - Cartesian Product</li>
+                        <li><strong>γ</strong> (Gamma) - Grouping (GROUP BY)</li>
+                        <li><strong>τ</strong> (Tau) - Ordering (ORDER BY)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Natural Language to SQL and Relational Algebra Converter</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

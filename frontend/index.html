@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Language to SQL and Relational Algebra Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Natural Language to SQL and Relational Algebra Converter</h1>
+            <p class="subtitle">Transform everyday questions into SQL queries and Relational Algebra expressions</p>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2>What is this?</h2>
+                <p>This tool converts your natural language questions into SQL queries and then translates them into Relational Algebra notation. Simply type your question in plain English, and we'll do the rest!</p>
+            </section>
+
+            <section class="examples">
+                <h2>Example Queries</h2>
+                <p>Try asking questions like these:</p>
+                <ul class="example-list">
+                    <li>"Show me all students studying Computer Science"</li>
+                    <li>"Find employees with salary greater than 70000"</li>
+                    <li>"Get all students who have a GPA above 3.5"</li>
+                    <li>"List all courses in the Mathematics department"</li>
+                    <li>"Show students enrolled in Database Systems"</li>
+                    <li>"Find all employees in the Engineering department"</li>
+                    <li>"What are the names and GPAs of all students?"</li>
+                    <li>"Show me courses with more than 3 credits"</li>
+                </ul>
+            </section>
+
+            <section class="database-info">
+                <h2>Available Database Tables</h2>
+                <div class="tables-grid">
+                    <div class="table-card">
+                        <h3>students</h3>
+                        <p>student_id, name, age, major, gpa</p>
+                    </div>
+                    <div class="table-card">
+                        <h3>courses</h3>
+                        <p>course_id, course_name, department, credits</p>
+                    </div>
+                    <div class="table-card">
+                        <h3>enrollments</h3>
+                        <p>enrollment_id, student_id, course_id, grade, semester</p>
+                    </div>
+                    <div class="table-card">
+                        <h3>employees</h3>
+                        <p>employee_id, name, department, salary, hire_date</p>
+                    </div>
+                    <div class="table-card">
+                        <h3>departments</h3>
+                        <p>department_id, department_name, budget</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-section">
+                <button class="start-btn" onclick="window.location.href='convert.html'">Start Converting</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Natural Language to SQL and Relational Algebra Converter</p>
+        </footer>
+    </div>
+</body>
+</html>
