@@ -97,6 +97,13 @@ class SQLToRelationalAlgebra:
         from_str = from_str.strip()
         from_str = from_str.rstrip(';').strip()
         
+        # Additional cleanup: remove WHERE and everything after it
+        for keyword in ['WHERE', 'GROUP BY', 'ORDER BY', 'LIMIT', 'HAVING']:
+            if keyword in from_str.upper():
+                idx = from_str.upper().find(keyword)
+                from_str = from_str[:idx].strip()
+                break
+        
         if 'JOIN' in from_str.upper():
             parts = from_str.split()
             for i, part in enumerate(parts):

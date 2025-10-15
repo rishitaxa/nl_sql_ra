@@ -6,8 +6,6 @@ requires-python = ">=3.12"
 dependencies = [
     "flask>=3.1.2",
     "flask-cors>=6.0.1",
-    "langchain>=0.3.27",
-    "langchain-openai>=0.3.35",
     "psycopg2-binary>=2.9.11",
     "sqlparse>=0.5.3",
 ]

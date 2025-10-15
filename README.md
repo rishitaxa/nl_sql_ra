@@ -1,6 +1,6 @@
 # Natural Language to SQL and Relational Algebra Converter
 
-A web application that converts natural language queries into SQL queries and then translates them into Relational Algebra expressions using OpenAI's GPT-5 model via LangChain.
+A web application that converts natural language queries into SQL queries and then translates them into Relational Algebra expressions using a rule-based pattern matching system. Works completely offline without any API dependencies.
 
 ## Features
 
@@ -18,7 +18,7 @@ A web application that converts natural language queries into SQL queries and th
 .
 ├── backend/
 │   ├── app.py                        # Flask application with /convert API
-│   ├── nl_to_sql.py                  # Natural language to SQL converter using LangChain
+│   ├── nl_to_sql_offline.py          # Offline natural language to SQL converter (rule-based)
 │   ├── sql_to_relational_algebra.py  # SQL to Relational Algebra converter
 │   └── setup_database.py             # Database initialization script
 ├── frontend/
@@ -35,7 +35,6 @@ A web application that converts natural language queries into SQL queries and th
 
 - Python 3.11+
 - PostgreSQL database (automatically configured in Replit)
-- OpenAI API key
 
 ### Installation
 
@@ -44,16 +43,10 @@ A web application that converts natural language queries into SQL queries and th
    All dependencies are already installed via the project configuration:
    - Flask
    - Flask-CORS
-   - LangChain
-   - LangChain-OpenAI
    - SQLParse
    - psycopg2-binary
 
-2. **Set up OpenAI API Key**
-
-   The OpenAI API key is stored securely in Replit Secrets as `OPENAI_API_KEY`.
-
-3. **Initialize the Database**
+2. **Initialize the Database**
 
    The sample database has been created with the following tables:
    - `students` (student_id, name, age, major, gpa)
@@ -140,8 +133,7 @@ Converts a natural language query to SQL and Relational Algebra.
 ### Backend
 - Python 3.11
 - Flask (web framework)
-- LangChain (NLP framework)
-- OpenAI GPT-5 (language model)
+- Rule-based pattern matching (for NLP to SQL conversion)
 - SQLParse (SQL parsing)
 - PostgreSQL (database)
 - psycopg2 (PostgreSQL adapter)
@@ -154,7 +146,10 @@ Converts a natural language query to SQL and Relational Algebra.
 
 ## Notes
 
-- The application uses OpenAI's GPT-5 model for natural language understanding
-- SQL queries are generated based on the predefined database schema
-- The Relational Algebra converter supports common SQL operations
+- The application uses a **rule-based pattern matching system** for natural language to SQL conversion
+- Works **completely offline** - no API calls or external dependencies required
+- SQL queries are generated based on keyword detection and pattern matching
+- Supports common query patterns like "greater than", "less than", "students studying X", etc.
+- The Relational Algebra converter supports common SQL operations (SELECT, WHERE, JOIN, GROUP BY, ORDER BY)
 - The UI is intentionally simple and minimal as per requirements
+- Perfect for running locally in VSCode or any Python environment

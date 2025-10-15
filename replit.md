@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a web application that converts natural language queries into SQL queries and then translates them into Relational Algebra expressions. The application uses OpenAI's GPT-5 model via LangChain for natural language understanding and a custom rule-based parser for SQL-to-Relational Algebra conversion.
+This is a web application that converts natural language queries into SQL queries and then translates them into Relational Algebra expressions. The application uses a rule-based pattern matching system for natural language understanding (works completely offline without API dependencies) and a custom parser for SQL-to-Relational Algebra conversion.
 
 **Created:** October 15, 2025
 **Status:** MVP Complete
@@ -20,7 +20,7 @@ The application is fully functional with:
 - Backend API endpoint for query conversion
 - Frontend with home page and conversion interface
 - Sample PostgreSQL database with test data
-- Working natural language to SQL conversion using OpenAI GPT-5
+- Working natural language to SQL conversion using rule-based pattern matching (offline)
 - Working SQL to Relational Algebra conversion
 
 ## Recent Changes
@@ -28,12 +28,13 @@ The application is fully functional with:
 **October 15, 2025:**
 - Initial project setup with Python 3.11 and Flask
 - Created backend API with `/convert` endpoint
-- Implemented NLP-to-SQL converter using LangChain and OpenAI GPT-5
+- Implemented offline NLP-to-SQL converter using rule-based pattern matching (no API dependencies)
 - Built rule-based SQL-to-Relational Algebra converter
 - Set up PostgreSQL database with sample tables (students, courses, enrollments, employees, departments)
 - Created two-page frontend (home and conversion interface) using vanilla HTML/CSS/JS
 - Configured Flask workflow to run on port 5000
 - Added comprehensive README with setup and usage instructions
+- Removed OpenAI/LangChain dependencies to enable completely offline operation
 
 ## Project Architecture
 
@@ -44,10 +45,10 @@ The application is fully functional with:
 - Provides `/convert` POST endpoint
 - Integrates NLP and algebra converters
 
-**nl_to_sql.py** - Natural Language to SQL Converter
-- Uses LangChain with OpenAI GPT-5
-- Contains database schema in prompt
-- Converts natural language to PostgreSQL queries
+**nl_to_sql_offline.py** - Natural Language to SQL Converter
+- Uses rule-based pattern matching (no API required)
+- Contains database schema and keyword mappings
+- Converts natural language to PostgreSQL queries offline
 
 **sql_to_relational_algebra.py** - SQL to Relational Algebra Converter
 - Uses sqlparse for SQL parsing
@@ -99,8 +100,7 @@ PostgreSQL database with 5 tables:
 ### Backend
 - Flask - Web framework
 - Flask-CORS - Cross-origin resource sharing
-- LangChain - NLP framework
-- langchain-openai - OpenAI integration
+- Rule-based pattern matching - Offline NLP system
 - SQLParse - SQL parsing library
 - psycopg2-binary - PostgreSQL adapter
 
@@ -109,7 +109,6 @@ PostgreSQL database with 5 tables:
 
 ## Environment Variables
 
-- `OPENAI_API_KEY` - OpenAI API key for GPT-5
 - `DATABASE_URL` - PostgreSQL connection string
 - `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` - Database credentials
 
@@ -121,12 +120,12 @@ None specified yet.
 
 1. **Python 3.11** - Latest stable Python version with good performance
 2. **Flask** - Lightweight framework, perfect for simple API
-3. **OpenAI GPT-5** - Latest model for best natural language understanding
-4. **LangChain** - Provides structured approach to working with LLMs
-5. **Rule-based Algebra Conversion** - More reliable than AI for mathematical notation
-6. **Vanilla JavaScript** - No frameworks as per requirements, keeps it simple
-7. **PostgreSQL** - Replit-integrated database, easy to set up
-8. **Port 5000** - Standard development port, required for Replit
+3. **Rule-based Pattern Matching** - Offline NLP system, no API dependencies
+4. **Rule-based Algebra Conversion** - Reliable parser for mathematical notation
+5. **Vanilla JavaScript** - No frameworks as per requirements, keeps it simple
+6. **PostgreSQL** - Replit-integrated database, easy to set up
+7. **Port 5000** - Standard development port, required for Replit
+8. **Offline-first design** - Can run completely locally in VSCode or any environment
 
 ## Known Issues
 
